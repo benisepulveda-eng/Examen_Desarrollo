@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.ecoprint.controller.MainController"
+            styleClass="root-pane">
+    <top>
+        <VBox spacing="10" styleClass="header-box">
+            <padding>
+                <Insets top="18" right="22" bottom="14" left="22"/>
+            </padding>
+            <Label text="EcoPrint" styleClass="app-title"/>
+            <Label text="Sistema de Gestión de Órdenes de Impresión" styleClass="app-subtitle"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="txtBuscar" promptText="Buscar en tiempo real por código (IMP-0001) o nombre de cliente..."
+                           HBox.hgrow="ALWAYS" styleClass="search-field"/>
+                <Button text="+ Nueva Orden" onAction="#onNuevaOrden" styleClass="btn-primary"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="14" right="22" bottom="14" left="22"/>
+            </padding>
+            <TableView fx:id="tblOrdenes" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="120"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="130"/>
+                    <TableColumn fx:id="colCliente" text="Cliente" prefWidth="250"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="150"/>
+                    <TableColumn fx:id="colValor" text="Valor Calculado" prefWidth="160"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="12" alignment="CENTER_RIGHT" styleClass="footer-bar">
+            <padding>
+                <Insets top="12" right="22" bottom="16" left="22"/>
+            </padding>
+            <Button text="Ver Resumen" onAction="#onVerResumen" styleClass="btn-secondary"/>
+            <Button text="Editar Orden" onAction="#onEditarOrden" styleClass="btn-secondary"/>
+            <Button text="Eliminar Orden" onAction="#onEliminarOrden" styleClass="btn-danger"/>
+        </HBox>
+    </bottom>
+</BorderPane>
